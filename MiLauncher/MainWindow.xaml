@@ -1,0 +1,66 @@
+
+<Window x:Class="MiLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MiLauncher"
+        Height="650"
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#101014">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="MiLauncher"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   Foreground="#FF3030"
+                   Margin="0,0,0,25"/>
+
+        <Border Grid.Row="1"
+                Background="#1B1B22"
+                CornerRadius="15"
+                Padding="25">
+
+            <StackPanel>
+                <TextBlock Text="Minecraft Launcher"
+                           FontSize="24"
+                           Foreground="White"
+                           Margin="0,0,0,20"/>
+
+                <TextBlock Text="Никнейм"
+                           Foreground="White"/>
+
+                <TextBox x:Name="NicknameBox"
+                         Height="38"
+                         FontSize="16"
+                         Margin="0,8,0,20"/>
+
+                <TextBlock Text="Версия Minecraft"
+                           Foreground="White"/>
+
+                <ComboBox x:Name="VersionBox"
+                          Height="38"
+                          Margin="0,8,0,20"/>
+
+                <Button Content="Обновить список версий"
+                        Height="40"
+                        Click="RefreshVersions_Click"
+                        Background="#B82030"
+                        Foreground="White"/>
+
+                <Button Content="Запустить Minecraft"
+                        Height="48"
+                        Margin="0,15,0,0"
+                        Background="#E52B3A"
+                        Foreground="White"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Click="Launch_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
