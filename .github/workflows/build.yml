@@ -1,0 +1,31 @@
+name: Build MiLauncher
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build MiLauncher
+        run: dotnet publish ./MiLauncher/MiLauncher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
+
+      - name: Upload MiLauncher EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiLauncher-Windows
+          path: MiLauncher/bin/Release/net8.0-windows/win-x64/publish/
+          if-no-files-found: error
